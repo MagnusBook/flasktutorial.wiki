@@ -72,3 +72,8 @@ Whenever something goes wrong on the Heroku server, you can get some information
 
 # Common issues
 Please let me know if you experience some issues, and I will update this with the solutions we come up with!
+
+## Ephemeral File System of Heroku
+Heroku has an [ephemeral file system](https://devcenter.heroku.com/articles/dynos#ephemeral-filesystem), which can potentially create some issues for a SQLite3 based database (writing a database to a file).
+
+The best way to fix this is to make it so your application uses a more robust database system, like PostgreSQL. I have made a tutorial for converting to PostgreSQL available [here](https://github.com/MagnusBook/flasktutorial/wiki/Switching-to-PostgreSQL-from-SQLite3).
